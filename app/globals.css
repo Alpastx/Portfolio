@@ -200,21 +200,13 @@ body {
 .glass {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 45%), #000;
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 45%), #0a0a0a;
   box-shadow:
     inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
     inset 0 -8px 14px -10px rgba(255, 255, 255, 0.08),
     inset 0 0 0 1px rgba(255, 255, 255, 0.15),
     0 14px 34px rgba(0, 0, 0, 0.6),
     0 2px 6px rgba(0, 0, 0, 0.45);
-}
-
-/* Blur resampling on a fixed bar is what makes scrolling hitch. Drop it while the wheel is moving. */
-html.is-scrolling .glass {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
 .glass::before {
