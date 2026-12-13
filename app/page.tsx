@@ -4,6 +4,7 @@ import { Contributions } from "@/components/contributions";
 import { Experience } from "@/components/experience";
 import { Hero } from "@/components/hero";
 import { PageFrame } from "@/components/page-frame";
+import { PixelFooter } from "@/components/pixel-footer";
 import { ProjectCard } from "@/components/project-card";
 import { Research } from "@/components/research";
 import { Reveal } from "@/components/reveal";
@@ -36,6 +37,7 @@ export default function HomePage() {
         </section>
         <Contributions />
         <Collage />
+        <PixelFooter />
       </div>
     </PageFrame>
   );

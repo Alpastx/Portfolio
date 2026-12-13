@@ -52,7 +52,7 @@ export function About() {
       <Reveal delay={0.1}>
         <div className="flex flex-col text-[14.5px] leading-[1.75] text-muted-foreground">
           {site.about.map((paragraph, index) => (
-            <div key={index} className={index === 1 || index === 2 ? "mt-[1.75em]" : index > 0 ? "mt-1.5" : undefined}>
+            <div key={index} className={index >= 1 && index <= 3 ? "mt-[1.75em]" : index > 0 ? "mt-1.5" : undefined}>
               <Segments parts={paragraph} />
             </div>
           ))}

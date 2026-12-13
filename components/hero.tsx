@@ -51,9 +51,9 @@ export function Hero() {
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={titles[index]}
-                    initial={reduce ? false : { opacity: 0, y: 8, filter: "blur(4px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={reduce ? undefined : { opacity: 0, y: -8, filter: "blur(4px)" }}
+                    initial={reduce ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={reduce ? undefined : { opacity: 0, y: -8 }}
                     transition={{ duration: 0.35 }}
                     className="whitespace-nowrap text-foreground/85"
                   >

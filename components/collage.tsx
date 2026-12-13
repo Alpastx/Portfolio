@@ -91,7 +91,7 @@ export function Collage() {
     fine && !reduce ? <span className="hidden text-[13px] text-muted-foreground md:inline">{site.collageHint}</span> : null;
 
   return (
-    <section id="collage" className="flex w-full min-w-0 flex-col gap-y-6 overflow-visible">
+    <section id="collage" className="relative z-10 flex w-full min-w-0 flex-col gap-y-6 overflow-visible">
       <Reveal>
         <SectionHeader
           title={site.collageTitle}

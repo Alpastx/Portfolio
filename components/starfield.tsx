@@ -49,6 +49,8 @@ export function Starfield() {
 
     let width = 0;
     let height = 0;
+    let scrolling = false;
+    let scrollTimer = 0;
 
     const draw = (time: number) => {
       ctx.clearRect(0, 0, width, height);
@@ -56,15 +58,14 @@ export function Starfield() {
       for (const star of stars) {
         const flicker = reduce ? 1 : 0.55 + 0.45 * Math.sin(time * 0.001 * star.speed + star.phase);
         ctx.globalAlpha = star.alpha * flicker;
-        ctx.beginPath();
-        ctx.arc(star.x * width, star.y * height, star.r, 0, Math.PI * 2);
-        ctx.fill();
+        const size = star.r * 2;
+        ctx.fillRect(star.x * width, star.y * height, size, size);
       }
       ctx.globalAlpha = 1;
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const rect = canvas.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
@@ -93,12 +94,24 @@ export function Starfield() {
 
     const sync = () => {
       reduce = reduceQuery.matches;
-      if (reduce || document.hidden) {
+      if (reduce || document.hidden || scrolling) {
         stop();
-        draw(0);
+        if (!scrolling) draw(0);
         return;
       }
       start();
+    };
+
+    const onScroll = () => {
+      if (!scrolling) {
+        scrolling = true;
+        stop();
+      }
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        scrolling = false;
+        sync();
+      }, 160);
     };
 
     const observer = new ResizeObserver(resize);
@@ -107,18 +120,26 @@ export function Starfield() {
       observer.observe(canvas);
       sync();
     };
-    const idleId = window.requestIdleCallback?.(boot, { timeout: 1200 });
-    const timeoutId = idleId == null ? window.setTimeout(boot, 200) : 0;
+    const revealAt = (window as Window & { __revealAt?: number }).__revealAt ?? 0;
+    let idleId = 0;
+    const timeoutId = window.setTimeout(() => {
+      const idle = window.requestIdleCallback?.(boot, { timeout: 600 });
+      if (idle == null) boot();
+      else idleId = idle;
+    }, Math.max(0, revealAt - performance.now()));
     document.addEventListener("visibilitychange", sync);
     reduceQuery.addEventListener("change", sync);
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
-      if (idleId != null) window.cancelIdleCallback(idleId);
       window.clearTimeout(timeoutId);
+      if (idleId) window.cancelIdleCallback(idleId);
+      window.clearTimeout(scrollTimer);
       stop();
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
       reduceQuery.removeEventListener("change", sync);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 

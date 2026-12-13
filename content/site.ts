@@ -110,9 +110,6 @@ export type Note = {
 };
 
 export const site = {
-  loader: {
-    line: "Opening the record",
-  },
   profile: {
     name: "Alpesh Bhagwatkar",
     aka: "AKA Alpy / Alpastx",
@@ -128,31 +125,29 @@ export const site = {
   },
   about: [
     [
-      { kind: "text", text: "I'm a 21 yo SWE who happens to like security (" },
+      { kind: "text", text: "I'm a 21 yo SWE who got hooked on security (" },
       { kind: "mark", text: "vulnerability research", href: "/research" },
       { kind: "text", text: ") and " },
       { kind: "mark", text: "AI" },
-      { kind: "text", text: ". Curious about how things work at a low level, and about OSS security and contributions. I love solving problems and building products around them, the kind VCs and angel investors love 😛." },
+      { kind: "text", text: ". I like knowing how things work at a low level, and I spend a lot of my time on OSS security and contributions. I love solving problems and building products around them. When I'm not solving problems, I'm creating them by breaking software, so the problem solvers stay employed 😛" },
     ],
     [
-      { kind: "text", text: "Normally I'm handling operations at " },
+      { kind: "text", text: "Most days I'm running operations at " },
       { kind: "mark", text: "Cyber Unbound", href: "https://www.cyberunbound.com/" },
-      { kind: "text", text: ": internal pipeline tools, tighter workflows, or a security conference for fun. Outside of that I like learning what sits under the high-level larp, on the architecture." },
+      { kind: "text", text: ": internal pipeline tools, tighter workflows, and the odd security conference (half for fun, half for sales). Outside of that, I like digging under the high-level larp, mostly into the architecture side of things." },
     ],
     [
-      { kind: "text", text: "I'm up for new opportunities and collabs. Got a research idea? Hit me up, bro. " },
-      { kind: "mark", text: "Resume", href: "/resume" },
-      { kind: "text", text: " is the button below, or on my socials." },
+      { kind: "text", text: "I'm open to new opportunities and collabs. Got a research idea? Hit me up. My " },
+      { kind: "mark", text: "resume", href: "/resume" },
+      { kind: "text", text: " is below, or on my socials." },
     ],
     [
-      { kind: "text", text: "If you scroll far enough and like the work, I think we'd vibe. I nerd out easily on anything tech let it be security, AI, " },
-      { kind: "mark", text: "CNCF", href: "https://www.cncf.io/" },
-      { kind: "text", text: " projects, or just about anything else." },
+      { kind: "text", text: "If you've scrolled this far and like the work, I think we'd vibe. I nerd out easily on anything tech: security, AI, DevOps, even fashion, ANYTHING." },
     ],
     [
-      { kind: "text", text: "I'm also a co-organiser at " },
+      { kind: "text", text: "I also co-organise " },
       { kind: "mark", text: "Our Tech Community" },
-      { kind: "text", text: "'s weekly catchup and that's where I nerd out every Saturday, 10:30 PM IST." },
+      { kind: "text", text: "'s weekly catchup. That's where you'll find me nerding out every Saturday, 10:30 PM IST." },
     ],
   ] satisfies Segment[][],
   story: {
@@ -1431,7 +1426,7 @@ export const site = {
     art: "/bonfire.webp",
   },
   soundSrc: "/bonfire.m4a",
-  soundStart: 152,
+  soundStart: 0,
 };
 
 export const featuredProjects = site.projects.slice(0, 2);

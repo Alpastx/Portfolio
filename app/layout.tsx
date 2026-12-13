@@ -8,6 +8,7 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { Starfield } from "@/components/starfield";
 import { TopDots } from "@/components/top-dots";
 import { site } from "@/content/site";
+import { LOADER_REVEAL_MS } from "@/lib/loader-timing";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${figtree.variable} ${instrument.variable} ${jetbrains.variable} dark h-full antialiased`}
     >
       <body className="relative min-h-dvh bg-background font-sans text-foreground antialiased">
+        <style>{`:root{--preloader-hold:${LOADER_REVEAL_MS}ms}`}</style>
         <a href="#content" className="skip-link">
           Skip to content
         </a>
@@ -87,7 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "window.__revealAt=performance.now()+1300;for(const el of document.querySelectorAll('.reveal')){el.dataset.reveal=el.getBoundingClientRect().top>=innerHeight?'wait':'boot'}",
+              `window.__revealAt=performance.now()+${LOADER_REVEAL_MS};for(const el of document.querySelectorAll('.reveal')){el.dataset.reveal=el.getBoundingClientRect().top>=innerHeight?'wait':'boot'}`,
           }}
         />
       </body>

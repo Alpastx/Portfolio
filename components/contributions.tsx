@@ -1,6 +1,7 @@
 import { type ContributionDay } from "@/components/contributions-graph";
 import { Record } from "@/components/record";
 import { site } from "@/content/site";
+import { Suspense } from "react";
 
 const REVALIDATE_SECONDS = 60 * 60 * 6;
 
@@ -22,8 +23,16 @@ async function loadContributions(username: string): Promise<ContributionDay[] | 
   }
 }
 
-export async function Contributions() {
+export function Contributions() {
   if (!site.record.connected) return null;
+  return (
+    <Suspense fallback={<section id="record" className="below-fold min-h-80" aria-hidden />}>
+      <ContributionsData />
+    </Suspense>
+  );
+}
+
+async function ContributionsData() {
   const days = await loadContributions(site.record.username);
   return <Record days={days} />;
 }
